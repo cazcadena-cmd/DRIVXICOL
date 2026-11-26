@@ -719,6 +719,62 @@
 
     /* Perfil del conductor: aceptar o no viajes con mascota */
     .btn-mini.mascotas-no{color:var(--muted-text);background:var(--field-bg);border-color:var(--field-border)}
+
+    /* Botones de método de pago del pasajero: borde verde para que resalten */
+    #metodo-pago-pasajero .metodo-pago-btn{border:1.5px solid rgba(158,216,50,.7)}
+    #metodo-pago-pasajero .metodo-pago-btn.sel{border:2px solid var(--primary-color)}
+
+    /* ============================================================
+       OFERTA DE PRECIO (estilo inDriver)
+       El pasajero propone su tarifa · el conductor acepta o contraoferta
+       ============================================================ */
+    .oferta-box{margin-bottom:10px;padding:10px;border-radius:14px;background:var(--field-bg);border:1.5px solid rgba(158,216,50,.5);animation:cardPop .3s ease both}
+    .oferta-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .oferta-titulo{font-size:.58rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--primary-color)}
+    .oferta-sugerida{padding:3px 8px;border-radius:999px;border:1px solid var(--field-border);background:var(--glass-bg-strong);color:var(--muted-text);font-size:.6rem;font-weight:700;cursor:pointer}
+    .oferta-sugerida b{color:var(--text-color)}
+    .oferta-sugerida:hover{border-color:var(--primary-color)}
+    .oferta-precio{display:flex;align-items:center;justify-content:center;gap:7px;margin:4px 0 8px}
+    .oferta-precio-valor{font-size:1.55rem;font-weight:900;letter-spacing:-.02em;color:var(--text-color)}
+    .oferta-precio-valor.salto{animation:ofertaSalto .28s ease}
+    @keyframes ofertaSalto{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+    .oferta-precio-delta{padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:800}
+    .oferta-precio-delta.sube{color:#10b981;background:rgba(16,185,129,.14)}
+    .oferta-precio-delta.baja{color:#ef4444;background:rgba(239,68,68,.12)}
+    .oferta-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+    .oferta-chip{height:32px;padding:0 2px;border-radius:9px;background:var(--glass-bg-strong);font-size:.66rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s,border-color .2s}
+    .oferta-chip.menos{color:#ef4444;border:1px solid rgba(239,68,68,.4)}
+    .oferta-chip.mas{color:var(--primary-color);border:1px solid rgba(158,216,50,.6)}
+    .oferta-chip:hover:not(:disabled){transform:translateY(-1px)}
+    .oferta-chip:active:not(:disabled){transform:scale(.95)}
+    .oferta-chip:disabled{opacity:.35;cursor:not-allowed}
+    .oferta-medidor{height:5px;margin-top:9px;border-radius:999px;background:var(--field-border);overflow:hidden}
+    .oferta-medidor span{display:block;height:100%;width:0;border-radius:inherit;transition:width .35s ease,background .35s ease}
+    .oferta-consejo{margin-top:6px;font-size:.64rem;line-height:1.4;font-weight:700}
+
+    /* Tarjeta de solicitud del conductor: oferta del pasajero y contraoferta */
+    .viaje-oferta{display:flex;flex-direction:column;gap:3px;margin-bottom:9px;padding:7px 9px;border-radius:11px;background:rgba(158,216,50,.08);border:1px solid rgba(158,216,50,.3)}
+    .viaje-oferta-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.66rem;font-weight:700;color:var(--muted-text)}
+    .viaje-oferta-fila b{font-size:.8rem;color:var(--text-color)}
+    .viaje-oferta-dif{padding:2px 7px;border-radius:999px;font-size:.56rem;font-weight:800;white-space:nowrap}
+    .viaje-oferta-dif.baja{color:#d97706;background:rgba(245,158,11,.15)}
+    .viaje-oferta-dif.alta{color:#10b981;background:rgba(16,185,129,.14)}
+    .viaje-oferta-dif.igual{color:var(--primary-color);background:rgba(158,216,50,.14)}
+    .viaje-mejorada-chip{padding:3px 8px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#d97706);color:#fff;font-size:.56rem;font-weight:800;letter-spacing:.06em}
+    .contraoferta{margin-top:8px}
+    .contraoferta:empty{display:none}
+    .contraoferta-label{display:block;margin-bottom:5px;font-size:.56rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-text)}
+    .contraoferta-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .contraoferta-chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border-radius:10px;border:1px solid rgba(158,216,50,.55);background:var(--glass-bg-strong);color:var(--text-color);font-size:.74rem;font-weight:900;cursor:pointer;transition:transform .15s,background .2s}
+    .contraoferta-chip small{font-size:.54rem;font-weight:800;color:var(--primary-color)}
+    .contraoferta-chip:hover:not(:disabled){background:rgba(158,216,50,.12)}
+    .contraoferta-chip:active:not(:disabled){transform:scale(.96)}
+    .contraoferta-chip:disabled{opacity:.5;cursor:wait}
+    .contraoferta-estado{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:7px 9px;border-radius:10px;font-size:.66rem;font-weight:700;line-height:1.35}
+    .contraoferta-estado.pendiente{margin-bottom:0;color:var(--text-color);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45)}
+    .contraoferta-estado.rechazada{color:#ef4444;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.35)}
+    .contraoferta-reloj{flex-shrink:0;width:9px;height:9px;border-radius:50%;background:#f59e0b;animation:pulseDot 1.6s ease-out infinite}
+    .contraoferta-retirar{margin-left:auto;flex-shrink:0;padding:0;background:none;border:0;color:var(--muted-text);font-size:.6rem;font-weight:800;text-decoration:underline;cursor:pointer}
   </style>
   <script>
     (function(){
@@ -886,6 +942,27 @@
     </div>
     <div id="servicios-lista" class="servicios-lista"></div>
     <div class="servicios-footer">
+      <!-- OFERTA DEL PASAJERO (estilo inDriver): propone su tarifa con saltos de 500, 1.000 y 2.000 -->
+      <div id="oferta-pasajero" class="oferta-box oculto" aria-live="polite">
+        <div class="oferta-top">
+          <span class="oferta-titulo">Ofrece tu tarifa</span>
+          <button type="button" class="oferta-sugerida" id="oferta-sugerida" title="Volver a la tarifa sugerida">Sugerida: <b id="oferta-sugerida-valor">$ 0</b></button>
+        </div>
+        <div class="oferta-precio">
+          <span class="oferta-precio-valor" id="oferta-valor">$ 0</span>
+          <span class="oferta-precio-delta oculto" id="oferta-delta"></span>
+        </div>
+        <div class="oferta-chips">
+          <button type="button" class="oferta-chip menos" data-delta="-2000">−2.000</button>
+          <button type="button" class="oferta-chip menos" data-delta="-1000">−1.000</button>
+          <button type="button" class="oferta-chip menos" data-delta="-500">−500</button>
+          <button type="button" class="oferta-chip mas" data-delta="500">+500</button>
+          <button type="button" class="oferta-chip mas" data-delta="1000">+1.000</button>
+          <button type="button" class="oferta-chip mas" data-delta="2000">+2.000</button>
+        </div>
+        <div class="oferta-medidor"><span id="oferta-medidor"></span></div>
+        <p class="oferta-consejo" id="oferta-consejo"></p>
+      </div>
       <!-- MÉTODO DE PAGO DEL PASAJERO (aparece al elegir un servicio) -->
       <div id="metodo-pago-pasajero" class="metodo-pago-box oculto">
         <span class="metodo-pago-titulo">Método de pago</span>
@@ -1121,7 +1198,7 @@
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtqZmhwbG53bWlneHhzZmNpcnRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMDAxNjEsImV4cCI6MjEwOTc3NjE2MX0.AizcNq5k4hYknGmBmS7q2X9nlcb_OleY5Xp8a7Omlt4";
     const db = (window.supabase ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null);
 
-    const URL_AYUDA = "https://cazflyapp-alt.github.io/DRIVXIAYUDA/";
+    const URL_AYUDA = "https://whitecarappcelphone-sys.github.io/AYUDA-BIKAR/";
 
     /* ---- Notificaciones push (Web Push) ----
        1) Genera las llaves con:  npx web-push generate-vapid-keys
@@ -3385,6 +3462,7 @@
       btnConfirmarServicio.textContent = 'Selecciona un servicio';
       metodoPagoSeleccionado = null;
       $('metodo-pago-pasajero').classList.add('oculto');
+      $('oferta-pasajero').classList.add('oculto');
     }
     $('btn-cerrar-servicios').addEventListener('click', cerrarPanelServicios);
     backdrop.addEventListener('click', cerrarPanelServicios);
@@ -3526,6 +3604,7 @@
       btnConfirmarServicio.textContent = 'Selecciona un servicio';
       metodoPagoSeleccionado = null;
       $('metodo-pago-pasajero').classList.add('oculto');
+      $('oferta-pasajero').classList.add('oculto');
 
       if (!disponibles.length) {
         serviciosLista.innerHTML = '<div class="cargando">No hay conductores activos en este momento. Intenta de nuevo en unos minutos.</div>';
@@ -3553,7 +3632,10 @@
         card.addEventListener('click', () => {
           serviciosLista.querySelectorAll('.servicio-card').forEach(c => c.classList.remove('seleccionado'));
           card.classList.add('seleccionado');
-          servicioSeleccionado = Object.assign({}, s, { tarifa });
+          // Oferta del pasajero: parte de la tarifa sugerida (si vuelve a tocar el mismo servicio conserva su oferta)
+          const ofertaPrevia = (servicioSeleccionado && servicioSeleccionado.opcion === s.opcion) ? servicioSeleccionado.tarifa : tarifa;
+          servicioSeleccionado = Object.assign({}, s, { tarifa: ofertaPrevia, tarifaSugerida: tarifa });
+          pintarOferta(false);
           mostrarMetodosPago(s.opcion);
           actualizarBotonConfirmar();
         });
@@ -3569,6 +3651,72 @@
       btnConfirmarServicio.disabled = false;
       btnConfirmarServicio.textContent = 'Confirmar ' + s.etiqueta + ' · ' + formatoMoneda(s.tarifa);
     }
+
+    /* ============================ OFERTA DEL PASAJERO (estilo inDriver) ============================
+       El pasajero propone su tarifa con saltos de 500, 1.000 y 2.000 a partir de la tarifa sugerida.
+       Se le recomienda no bajar mucho el precio: los conductores pueden aceptarlo o enviar una contraoferta
+       (que el pasajero ve y acepta en viaje.html). */
+    function limitesOferta(sugerida) {
+      return {
+        minimo: Math.max(1000, Math.ceil(sugerida * 0.7 / 100) * 100),   // como máximo 30% por debajo de lo sugerido
+        maximo: Math.ceil(sugerida * 2.5 / 100) * 100
+      };
+    }
+    function nivelOferta(oferta, sugerida) {
+      const r = sugerida ? oferta / sugerida : 1;
+      const km = distanciaKm ? distanciaKm.toFixed(1).replace('.', ',') + ' km' : 'este trayecto';
+      if (r >= 1.1) return { pct: 100, color: '#10b981', icono: '🚀', texto: 'Oferta muy atractiva: los conductores la aceptarán rápido.' };
+      if (r >= 1) return { pct: 82, color: '#10b981', icono: '✅', texto: 'Precio justo para ' + km + ': alta probabilidad de que un conductor lo acepte.' };
+      if (r >= 0.9) return { pct: 56, color: '#f59e0b', icono: '⚠️', texto: 'Un poco por debajo de lo sugerido: puede tardar más en ser aceptado.' };
+      if (r >= 0.8) return { pct: 34, color: '#f97316', icono: '⚠️', texto: 'Precio bajo para ' + km + ': es probable que los conductores te envíen contraofertas más altas.' };
+      return { pct: 14, color: '#ef4444', icono: '⛔', texto: 'Muy bajo para ' + km + ': es poco probable que un conductor lo acepte. Te recomendamos no bajar tanto el precio.' };
+    }
+    function pintarOferta(animar) {
+      const caja = $('oferta-pasajero'), s = servicioSeleccionado;
+      if (!s || !s.tarifaSugerida) { caja.classList.add('oculto'); return; }
+      const sugerida = s.tarifaSugerida, oferta = s.tarifa, lim = limitesOferta(sugerida);
+      const valor = $('oferta-valor');
+      valor.textContent = formatoMoneda(oferta);
+      $('oferta-sugerida-valor').textContent = formatoMoneda(sugerida);
+      const delta = oferta - sugerida, etiqueta = $('oferta-delta');
+      etiqueta.classList.toggle('oculto', !delta);
+      if (delta) {
+        etiqueta.textContent = (delta > 0 ? '+' : '−') + formatoMoneda(Math.abs(delta));
+        etiqueta.className = 'oferta-precio-delta ' + (delta > 0 ? 'sube' : 'baja');
+      }
+      caja.querySelectorAll('.oferta-chip').forEach((b) => {
+        const d = Number(b.dataset.delta);
+        b.disabled = d < 0 ? oferta <= lim.minimo : oferta >= lim.maximo;
+      });
+      const nivel = nivelOferta(oferta, sugerida);
+      const medidor = $('oferta-medidor');
+      medidor.style.width = nivel.pct + '%';
+      medidor.style.background = nivel.color;
+      const consejo = $('oferta-consejo');
+      consejo.style.color = nivel.color;
+      consejo.textContent = nivel.icono + ' ' + nivel.texto + (oferta <= lim.minimo ? ' Esta es la oferta mínima permitida.' : '');
+      caja.classList.remove('oculto');
+      if (animar) { valor.classList.remove('salto'); void valor.offsetWidth; valor.classList.add('salto'); }
+    }
+    $('oferta-pasajero').addEventListener('click', (e) => {
+      const s = servicioSeleccionado;
+      if (!s || !s.tarifaSugerida) return;
+      if (e.target.closest('#oferta-sugerida')) {
+        s.tarifa = s.tarifaSugerida;
+        pintarOferta(true);
+        actualizarBotonConfirmar();
+        return;
+      }
+      const chip = e.target.closest('.oferta-chip');
+      if (!chip || chip.disabled) return;
+      const lim = limitesOferta(s.tarifaSugerida);
+      let nueva = s.tarifa + Number(chip.dataset.delta);
+      if (nueva < lim.minimo) { nueva = lim.minimo; mostrarToast('La oferta mínima para este trayecto es ' + formatoMoneda(lim.minimo), '!'); }
+      if (nueva > lim.maximo) nueva = lim.maximo;
+      s.tarifa = nueva;
+      pintarOferta(true);
+      actualizarBotonConfirmar();
+    });
 
     function mostrarMetodosPago(opcion) {
       const caja = $('metodo-pago-pasajero');
@@ -3635,12 +3783,14 @@
       };
       if (servicio.conMascota) registro.con_mascota = true;
       if (servicio.metodoPago) registro.metodo_pago = servicio.metodoPago;   // 'efectivo' | 'billetera'
+      if (servicio.tarifaSugerida) registro.tarifa_sugerida = servicio.tarifaSugerida;   // precio sugerido (el conductor lo compara con la oferta)
 
       let { data, error } = await db.from('viajes').insert([registro]).select();
       // Si aún no se ejecutó el SQL de mascotas o de métodos de pago, el viaje se guarda igual sin esas columnas
-      if (error && /con_mascota|metodo_pago/i.test(String(error.message || ''))) {
+      if (error && /con_mascota|metodo_pago|tarifa_sugerida/i.test(String(error.message || ''))) {
         delete registro.con_mascota;
         delete registro.metodo_pago;
+        delete registro.tarifa_sugerida;
         ({ data, error } = await db.from('viajes').insert([registro]).select());
       }
 
@@ -3805,7 +3955,7 @@
       if (img) img.addEventListener('error', function () { this.src = avatarPorDefecto(info.nombre); });
     }
 
-    function crearTarjetaViaje(viaje, esNuevo, indice) {
+    function crearTarjetaViaje(viaje, esNuevo, indice, mejorada) {
       const clave = normalizarClaveServicio(viaje.tipo_servicio || viaje.nombre_servicio) || 'default';
       const distNum = Number(viaje.distancia_km || 0);
       const duracionEst = viaje.duracion_min || Math.max(3, Math.round(distNum * 2.5));
@@ -3815,16 +3965,18 @@
       const card = document.createElement('div');
       card.className = 'tarjeta-viaje entrada' + (esNuevo ? ' nuevo' : '');
       card.dataset.id = String(viaje.id);
+      card.dataset.tarifa = String(viaje.tarifa || 0);
       card.style.setProperty('--d', (indice * 0.09) + 's');
       card.innerHTML =
         '<div class="viaje-header">' +
           '<div class="viaje-header-izq">' +
             '<span class="viaje-tipo-badge">' + iconoServicio(viajeConMascota(viaje) ? 'mascota' : clave) + ' ' + esc(((viajeDeSeisPasajeros(viaje) || viajeConMascota(viaje)) ? viaje.nombre_servicio : viaje.tipo_servicio) || 'Servicio') + '</span>' +
             (esNuevo ? '<span class="viaje-nuevo-chip">NUEVO</span>' : '') +
+            (mejorada ? '<span class="viaje-mejorada-chip">↑ OFERTA MEJORADA</span>' : '') +
             (metodoPagoDeViaje(viaje) ? '<span class="viaje-pago-chip">' + ETIQUETA_PAGO[metodoPagoDeViaje(viaje)] + '</span>' : '') +
           '</div>' +
           '<div class="viaje-header-der">' +
-            '<div class="viaje-precio-badge">' + formatoMoneda(viaje.tarifa || 0) + '<small>TARIFA</small></div>' +
+            '<div class="viaje-precio-badge">' + formatoMoneda(viaje.tarifa || 0) + '<small>OFERTA</small></div>' +
             '<button type="button" class="btn-rechazar btn-rechazar-mini" title="Rechazar viaje" aria-label="Rechazar viaje">' + SVG_RECHAZAR + 'Rechazar</button>' +
           '</div>' +
         '</div>' +
@@ -3844,13 +3996,24 @@
             '<div><span>~' + duracionEst + ' min</span><span class="viaje-metrica-sub">Tiempo de recorrido</span></div>' +
           '</div>' +
         '</div>' +
+        stripOfertaViaje(viaje) +
         '<div class="viaje-pasajero"><div class="vp-skeleton"></div><div class="vp-cargando">Cargando datos del pasajero…</div></div>' +
         '<div class="viaje-footer">' +
-          '<div class="viaje-cta"><button type="button" class="btn-main btn-aceptar-viaje">Aceptar Viaje</button></div>' +
+          '<div class="viaje-cta"><button type="button" class="btn-main btn-aceptar-viaje">Aceptar por ' + formatoMoneda(viaje.tarifa || 0) + '</button></div>' +
+          '<div class="contraoferta" data-contraoferta></div>' +
         '</div>';
 
       card.querySelector('.btn-aceptar-viaje').addEventListener('click', () => aceptarViaje(viaje));
       card.querySelector('.btn-rechazar').addEventListener('click', () => rechazarViaje(viaje, card));
+
+      // Contraoferta (estilo inDriver)
+      pintarContraoferta(card, viaje);
+      card.querySelector('[data-contraoferta]').addEventListener('click', (e) => {
+        const chip = e.target.closest('.contraoferta-chip');
+        if (chip && !chip.disabled) { enviarContraoferta(viaje, Number(chip.dataset.precio), card); return; }
+        if (e.target.closest('[data-retirar]')) retirarContraoferta(viaje, card);
+      });
+      if (mejorada) setTimeout(() => { const chipMejorada = card.querySelector('.viaje-mejorada-chip'); if (chipMejorada) chipMejorada.remove(); }, 12000);
 
       const cajaPasajero = card.querySelector('.viaje-pasajero');
       Promise.resolve(obtenerPasajero(viaje.pasajero_id))
@@ -3937,8 +4100,10 @@
         contSolicitudes.innerHTML = '<div class="cargando"><div class="loading-pulse"><span></span><span></span><span></span></div>Cargando viajes pendientes…</div>';
       }
 
-      const { data, error } = await db.from('viajes').select('*')
-        .eq('estado', 'solicitado').order('id', { ascending:false });
+      const [{ data, error }] = await Promise.all([
+        db.from('viajes').select('*').eq('estado', 'solicitado').order('id', { ascending:false }),
+        cargarMisOfertas()   // contraofertas de este conductor (estilo inDriver)
+      ]);
 
       if (miSeq !== seqViajes || !conductorActivo) return;
 
@@ -3995,16 +4160,37 @@
         else existentes.set(el.dataset.id, el);
       });
 
+      // El pasajero mejoró su oferta: la tarjeta se vuelve a crear con el nuevo precio
+      const mejoradas = new Set();
+      viajes.forEach((v) => {
+        const k = String(v.id), el = existentes.get(k);
+        if (!el || el.dataset.tarifa === undefined || el.dataset.tarifa === String(v.tarifa || 0)) return;
+        if (Number(v.tarifa || 0) > Number(el.dataset.tarifa)) mejoradas.add(k);
+        existentes.delete(k);
+        el.remove();
+      });
+
       let ref = contSolicitudes.firstElementChild;
       viajes.forEach((viaje, i) => {
         const id = String(viaje.id);
         let el = existentes.get(id);
-        if (!el) el = crearTarjetaViaje(viaje, idsNuevos.has(id), primera ? i : 0);
+        if (!el) el = crearTarjetaViaje(viaje, idsNuevos.has(id), primera ? i : 0, mejoradas.has(id));
         if (el === ref) ref = ref.nextElementSibling;
         else contSolicitudes.insertBefore(el, ref);
       });
 
       pintarEstadoLista();
+
+      // Estado de mis contraofertas en cada tarjeta
+      const viajesPorId = new Map(viajes.map((v) => [String(v.id), v]));
+      contSolicitudes.querySelectorAll(':scope > .tarjeta-viaje').forEach((el) => {
+        const v = viajesPorId.get(el.dataset.id);
+        if (v) pintarContraoferta(el, v);
+      });
+      if (mejoradas.size) {
+        mostrarToast(mejoradas.size === 1 ? 'Un pasajero mejoró su oferta' : mejoradas.size + ' pasajeros mejoraron su oferta', '↑');
+        try { if (navigator.vibrate) navigator.vibrate([80, 40, 80]); } catch (e) {}
+      }
 
       if (nuevos.length) {
         avisarViajesNuevos(nuevos.map(v => v.id));
@@ -4012,6 +4198,121 @@
         mostrarToast(nuevos.length === 1 ? 'Nueva solicitud de viaje' : nuevos.length + ' nuevas solicitudes de viaje', '+');
         try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
       }
+    }
+
+    /* ============================ CONTRAOFERTAS DEL CONDUCTOR (estilo inDriver) ============================
+       El conductor ve la oferta del pasajero (y la sugerida por DRIVXI). Puede aceptarla tal cual o enviar una
+       contraoferta (+500, +1.000, +2.000). Si el pasajero la acepta, el viaje queda asignado a él. */
+    const misOfertasPorViaje = new Map();   // viaje_id → mi última contraoferta
+    let ofertasTablaOK = true;              // false si aún no se ejecutó el SQL de ofertas
+    const K_OFERTAS_ATENDIDAS = 'drivxi_ofertas_aceptadas_atendidas';
+
+    async function cargarMisOfertas() {
+      if (!db || !ofertasTablaOK || !usuarioActual || usuarioActual.id == null) return;
+      try {
+        const { data, error } = await db.from('ofertas_viaje').select('*')
+          .eq('usuario_id', usuarioActual.id).order('id', { ascending: false }).limit(60);
+        if (error) {
+          if (/ofertas_viaje|schema cache|does not exist|find the table/i.test(String(error.message || ''))) ofertasTablaOK = false;
+          return;
+        }
+        misOfertasPorViaje.clear();
+        (data || []).forEach((o) => { const k = String(o.viaje_id); if (!misOfertasPorViaje.has(k)) misOfertasPorViaje.set(k, o); });
+        // ¿El pasajero aceptó una de mis contraofertas? → al viaje
+        const guardadas = lsJSON(K_OFERTAS_ATENDIDAS);
+        const atendidas = Array.isArray(guardadas) ? guardadas.map(String) : [];
+        for (const o of misOfertasPorViaje.values()) {
+          if (String(o.estado) !== 'aceptada' || atendidas.indexOf(String(o.id)) >= 0) continue;
+          const cuando = new Date(o.updated_at || o.created_at || 0).getTime();
+          if (!cuando || Date.now() - cuando > 20 * 60 * 1000) continue;   // solo aceptaciones recientes
+          const r = await db.from('viajes').select('id,estado,conductor_id').eq('id', o.viaje_id).maybeSingle();
+          const v = r && r.data;
+          if (!v || String(v.estado || '').toLowerCase() !== 'aceptado' || !mismoId(v.conductor_id, idConductorActual())) continue;
+          atendidas.push(String(o.id));
+          lsSet(K_OFERTAS_ATENDIDAS, JSON.stringify(atendidas.slice(-100)));
+          sonidoNuevoViaje(1);
+          mostrarToast('¡El pasajero aceptó tu oferta de ' + formatoMoneda(o.precio) + '!');
+          try { if (navigator.vibrate) navigator.vibrate([200, 80, 200, 80, 400]); } catch (e) {}
+          setTimeout(() => { window.location.href = 'viaje.html?id=' + v.id + '&rol=conductor'; }, 1500);
+          return;
+        }
+      } catch (e) { console.warn('Ofertas:', e); }
+    }
+
+    // Oferta del pasajero comparada con la tarifa sugerida por DRIVXI
+    function stripOfertaViaje(viaje) {
+      const sug = Number(viaje.tarifa_sugerida || 0), of = Number(viaje.tarifa || 0);
+      if (!sug || !of) return '';
+      const pct = Math.round((of - sug) / sug * 100);
+      const clase = pct <= -3 ? 'baja' : (pct >= 3 ? 'alta' : 'igual');
+      const txt = clase === 'baja' ? Math.abs(pct) + '% bajo la sugerida' : (clase === 'alta' ? pct + '% sobre la sugerida' : 'Igual a la sugerida');
+      return '<div class="viaje-oferta">' +
+        '<div class="viaje-oferta-fila"><span>💰 Oferta del pasajero</span><b>' + formatoMoneda(of) + '</b></div>' +
+        '<div class="viaje-oferta-fila"><span>Sugerida DRIVXI: ' + formatoMoneda(sug) + '</span><span class="viaje-oferta-dif ' + clase + '">' + txt + '</span></div>' +
+      '</div>';
+    }
+
+    function pintarContraoferta(card, viaje) {
+      const caja = card && card.querySelector('[data-contraoferta]');
+      if (!caja) return;
+      if (!ofertasTablaOK) { caja.innerHTML = ''; caja.dataset.k = ''; return; }
+      const base = Number(viaje.tarifa || 0);
+      const mia = misOfertasPorViaje.get(String(viaje.id));
+      let html = '';
+      if (mia && String(mia.estado) === 'pendiente') {
+        html = '<div class="contraoferta-estado pendiente"><span class="contraoferta-reloj"></span>' +
+          '<span>Contraoferta enviada: <b>' + formatoMoneda(mia.precio) + '</b><br>Esperando la respuesta del pasajero…</span>' +
+          '<button type="button" class="contraoferta-retirar" data-retirar="1">Retirar</button></div>';
+      } else {
+        if (mia && String(mia.estado) === 'rechazada') {
+          html += '<div class="contraoferta-estado rechazada">El pasajero no aceptó tu contraoferta de <b>' + formatoMoneda(mia.precio) + '</b>. Puedes enviar otra.</div>';
+        }
+        html += '<span class="contraoferta-label">¿El precio no te sirve? Envía una contraoferta</span><div class="contraoferta-chips">' +
+          [500, 1000, 2000].map((d) => '<button type="button" class="contraoferta-chip" data-precio="' + (base + d) + '">' +
+            formatoMoneda(base + d) + '<small>+' + d.toLocaleString('es-CO') + '</small></button>').join('') +
+          '</div>';
+      }
+      if (caja.dataset.k === html) return;
+      caja.dataset.k = html;
+      caja.innerHTML = html;
+    }
+
+    async function enviarContraoferta(viaje, precio, card) {
+      if (!db || !usuarioActual || !(precio > 0)) return;
+      if (viajeDeSeisPasajeros(viaje) !== (capacidadConductor === 6)) { mostrarToast('La capacidad solicitada no corresponde a tu vehículo', '!'); return; }
+      if (viajeConMascota(viaje) && !aceptaMascotasConductor) { mostrarToast('Este viaje es con mascota y tu vehículo no está registrado para mascotas', '!'); return; }
+      if (!conductorAceptaPago(viaje)) { mostrarToast('No tienes el método de pago que eligió el pasajero', '!'); return; }
+      const caja = card.querySelector('[data-contraoferta]');
+      caja.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      const ahora = new Date().toISOString();
+      // Una sola contraoferta activa por viaje: la anterior queda retirada
+      const previa = misOfertasPorViaje.get(String(viaje.id));
+      if (previa && String(previa.estado) === 'pendiente' && previa.id != null) {
+        await db.from('ofertas_viaje').update({ estado: 'cancelada', updated_at: ahora }).eq('id', previa.id).eq('estado', 'pendiente');
+      }
+      const fila = { viaje_id: viaje.id, conductor_id: idConductorActual(), usuario_id: usuarioActual.id, precio: precio, estado: 'pendiente' };
+      const { data, error } = await db.from('ofertas_viaje').insert([fila]).select();
+      if (error) {
+        caja.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+        mostrarToast(/ofertas_viaje|schema cache/i.test(String(error.message || ''))
+          ? 'Las contraofertas aún no están activas (falta el SQL de ofertas)'
+          : 'No se pudo enviar la contraoferta: ' + error.message, '!');
+        return;
+      }
+      misOfertasPorViaje.set(String(viaje.id), (data && data[0]) || Object.assign({ id: null, created_at: ahora }, fila));
+      pintarContraoferta(card, viaje);
+      mostrarToast('Contraoferta de ' + formatoMoneda(precio) + ' enviada al pasajero');
+    }
+
+    async function retirarContraoferta(viaje, card) {
+      const mia = misOfertasPorViaje.get(String(viaje.id));
+      if (!db || !mia || mia.id == null) return;
+      const { error } = await db.from('ofertas_viaje').update({ estado: 'cancelada', updated_at: new Date().toISOString() })
+        .eq('id', mia.id).eq('estado', 'pendiente');
+      if (error) { mostrarToast('No se pudo retirar la contraoferta: ' + error.message, '!'); return; }
+      misOfertasPorViaje.delete(String(viaje.id));
+      pintarContraoferta(card, viaje);
+      mostrarToast('Contraoferta retirada');
     }
 
     async function aceptarViaje(viaje) {
@@ -4028,10 +4329,16 @@
         return;
       }
       const conductorId = usuarioActual ? (usuarioActual.conductor_id || usuarioActual.id || usuarioActual.Id) : CONDUCTOR_ID_PRUEBA;
-      const { error } = await db.from('viajes')
-        .update({ estado:'aceptado', conductor_id: conductorId }).eq('id', viaje.id);
+      const { data: tomados, error } = await db.from('viajes')
+        .update({ estado:'aceptado', conductor_id: conductorId }).eq('id', viaje.id).eq('estado', 'solicitado').select('id');
 
       if (error) { mostrarToast('Error al aceptar viaje: ' + error.message, '!'); return; }
+      if (!tomados || !tomados.length) {
+        mostrarToast('Este viaje ya fue tomado por otro conductor', '!');
+        viajesIdsVistos = null;
+        cargarViajesSolicitados();
+        return;
+      }
       mostrarToast('¡Viaje aceptado con éxito!');
       window.location.href = 'viaje.html?id=' + viaje.id + '&rol=conductor';
     }
