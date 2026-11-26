@@ -298,7 +298,50 @@
     .dot.b{background:var(--accent-green)}
     .route-detail{font-size:.88rem;font-weight:700;word-break:break-word}
     .route-sub{font-size:.74rem;color:var(--muted-text);margin-top:1px}
-    .route-map{margin-left:32px;font-size:.72rem;font-weight:800;color:var(--brand);text-decoration:none}
+    .route-map{display:inline-block;margin-left:32px;font-size:.95rem;font-weight:800;color:var(--brand);text-decoration:none;transform-origin:center;animation:ringRingMapa 3s ease-in-out infinite}
+    @keyframes ringRingMapa{
+      0%,60%,100%{transform:rotate(0) scale(1)}
+      63%{transform:rotate(-3deg) scale(1.06)}
+      67%{transform:rotate(3deg) scale(1.06)}
+      71%{transform:rotate(-2.5deg) scale(1.05)}
+      75%{transform:rotate(2.5deg) scale(1.05)}
+      79%{transform:rotate(-1.2deg) scale(1.03)}
+      83%{transform:rotate(1.2deg) scale(1.02)}
+      88%{transform:rotate(0) scale(1)}
+    }
+    @media (prefers-reduced-motion:reduce){.route-map{animation:none}}
+
+    /* OFERTAS DE CONDUCTORES (estilo inDriver) */
+    #card-ofertas{border-color:rgba(158,216,50,.45)}
+    .ofertas-resumen{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .ofertas-mi-precio{font-size:1.45rem;font-weight:900;letter-spacing:-.02em;color:var(--primary-color);margin-top:2px}
+    .ofertas-sugerida{font-size:.74rem;font-weight:600;line-height:1.35;color:var(--muted-text);text-align:right}
+    .ofertas-sugerida b{color:var(--text-color)}
+    .ofertas-mejorar{padding:10px;border-radius:14px;background:var(--field-bg);border:1px dashed rgba(158,216,50,.5);margin-bottom:12px}
+    .ofertas-mejorar-label{display:block;font-size:.74rem;font-weight:800;margin-bottom:8px}
+    .ofertas-mejorar-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .oferta-mas{height:38px;border-radius:11px;border:1.5px solid rgba(158,216,50,.65);background:var(--card-bg);color:var(--primary-color);font-size:.86rem;font-weight:900;cursor:pointer;transition:transform .15s,background .2s}
+    .oferta-mas:hover{background:rgba(158,216,50,.12)}
+    .oferta-mas:active{transform:scale(.96)}
+    .oferta-mas:disabled{opacity:.5;cursor:not-allowed}
+    .ofertas-lista{display:flex;flex-direction:column;gap:10px}
+    .ofertas-vacio{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--field-bg);font-size:.8rem;font-weight:600;line-height:1.45;color:var(--muted-text)}
+    .ofertas-radar{position:relative;flex-shrink:0;width:14px;height:14px;border-radius:50%;background:var(--primary-color)}
+    .ofertas-radar::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--primary-color);animation:ringWave 1.6s ease-out infinite}
+    .oferta-item{padding:12px;border-radius:16px;border:1.5px solid rgba(158,216,50,.5);background:linear-gradient(180deg,rgba(158,216,50,.08),transparent);animation:ofertaEntra .35s cubic-bezier(.2,.9,.3,1.2) both}
+    @keyframes ofertaEntra{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+    .oferta-conductor{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .oferta-foto{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--primary-color);background:var(--field-bg);flex-shrink:0}
+    .oferta-datos{flex:1;min-width:0}
+    .oferta-nombre{font-size:.92rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .oferta-sub{font-size:.72rem;color:var(--muted-text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .oferta-precio{flex-shrink:0;text-align:right}
+    .oferta-precio b{display:block;font-size:1.2rem;font-weight:900;color:var(--text-color)}
+    .oferta-precio small{font-size:.64rem;font-weight:800;color:var(--muted-text)}
+    .oferta-precio small.sube{color:var(--accent-amber)}
+    .oferta-precio small.baja{color:var(--accent-green)}
+    .oferta-acciones{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+    .oferta-acciones .btn-action{padding:12px;font-size:.86rem}
     .route-map:hover{text-decoration:underline}
     .ruta-total{margin-top:16px;padding-top:14px;border-top:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px}
     .kpi-label{font-size:.74rem;color:var(--muted-text);font-weight:600}
@@ -509,6 +552,24 @@
         <div class="step"><div class="step-icon">3</div><span class="step-text">En curso</span></div>
         <div class="step"><div class="step-icon">4</div><span class="step-text">Finalizado</span></div>
       </div>
+    </section>
+
+    <!-- OFERTAS DE CONDUCTORES (estilo inDriver): el pasajero ve las contraofertas y puede mejorar su oferta -->
+    <section class="card" id="card-ofertas" style="display:none">
+      <div class="card-title">Ofertas de conductores</div>
+      <div class="ofertas-resumen">
+        <div><span class="kpi-label">Tu oferta</span><div class="ofertas-mi-precio" id="ofertas-mi-precio">$ 0</div></div>
+        <div class="ofertas-sugerida" id="ofertas-sugerida"></div>
+      </div>
+      <div class="ofertas-mejorar">
+        <span class="ofertas-mejorar-label">¿Ningún conductor acepta? Mejora tu oferta</span>
+        <div class="ofertas-mejorar-chips">
+          <button type="button" class="oferta-mas" data-delta="500">+500</button>
+          <button type="button" class="oferta-mas" data-delta="1000">+1.000</button>
+          <button type="button" class="oferta-mas" data-delta="2000">+2.000</button>
+        </div>
+      </div>
+      <div class="ofertas-lista" id="ofertas-lista"></div>
     </section>
 
     <!-- CONTRAPARTE -->
@@ -1499,6 +1560,7 @@ function obtenerFotoVehiculo(info, v) {
       configurarAcciones(estado);
       actualizarExtras(estado);
       pintarMetodoPago();
+      actualizarOfertas();
     }
 
     /* ============================================================
@@ -1626,6 +1688,217 @@ function obtenerFotoVehiculo(info, v) {
         });
       });
     }
+
+    /* ============================================================
+       OFERTAS DE CONDUCTORES (estilo inDriver)
+       - Mientras el viaje busca conductor, el pasajero ve las contraofertas (foto, nombre, calificación,
+         vehículo y precio) y puede aceptarlas o rechazarlas.
+       - También puede mejorar su oferta (+500, +1.000, +2.000) si nadie la acepta.
+       ============================================================ */
+    let timerOfertas = null, canalOfertas = null, ofertasTablaOK = true, seqOfertas = 0, aceptandoOferta = false, ofertasCargadas = false;
+    const ofertasVistas = new Set();
+
+    function actualizarOfertas() {
+      const card = $('card-ofertas');
+      const v = viajeActual || {};
+      const buscando = rolUsuario !== 'conductor' && String(v.estado || '').toLowerCase() === 'solicitado' && v.conductor_id == null;
+      if (!buscando) { card.style.display = 'none'; detenerOfertas(); return; }
+      card.style.display = 'block';
+      $('ofertas-mi-precio').textContent = formatoMoneda(tarifaDelViaje(v));
+      const sug = Number(v.tarifa_sugerida || 0);
+      $('ofertas-sugerida').innerHTML = sug ? 'Sugerida por DRIVXI<br><b>' + esc(formatoMoneda(sug)) + '</b>' : '';
+      iniciarOfertas();
+    }
+
+    function iniciarOfertas() {
+      if (timerOfertas) return;
+      cargarOfertas();
+      timerOfertas = setInterval(cargarOfertas, 4000);
+      try {
+        if (db && db.channel && !canalOfertas) {
+          canalOfertas = db.channel('ofertas-viaje-' + viajeId)
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'ofertas_viaje', filter: 'viaje_id=eq.' + viajeId }, () => cargarOfertas())
+            .subscribe();
+        }
+      } catch (e) { /* sin tiempo real: queda la consulta cada 4 s */ }
+    }
+    function detenerOfertas() {
+      if (timerOfertas) { clearInterval(timerOfertas); timerOfertas = null; }
+      if (canalOfertas && db && db.removeChannel) { try { db.removeChannel(canalOfertas); } catch (e) {} }
+      canalOfertas = null;
+    }
+
+    async function cargarOfertas() {
+      if (!db || !viajeId) return;
+      if (!ofertasTablaOK) { pintarOfertas([]); return; }
+      const miSeq = ++seqOfertas;
+      let r;
+      try {
+        r = await db.from('ofertas_viaje').select('*').eq('viaje_id', viajeId).eq('estado', 'pendiente').order('precio', { ascending: true });
+      } catch (e) { return; }
+      if (miSeq !== seqOfertas) return;
+      if (r.error) {
+        if (/ofertas_viaje|schema cache|does not exist|find the table/i.test(String(r.error.message || ''))) ofertasTablaOK = false;
+        pintarOfertas([]);
+        return;
+      }
+      pintarOfertas(r.data || []);
+    }
+
+    function pintarOfertas(lista) {
+      if ($('card-ofertas').style.display === 'none') return;
+      const cont = $('ofertas-lista');
+      const nuevas = lista.filter((o) => !ofertasVistas.has(String(o.id)));
+      nuevas.forEach((o) => ofertasVistas.add(String(o.id)));
+      if (nuevas.length && ofertasCargadas) {
+        sonidoDrivxi(1);
+        mostrarToast(nuevas.length === 1 ? '💬 Nueva oferta de un conductor: ' + formatoMoneda(nuevas[0].precio) : '💬 ' + nuevas.length + ' nuevas ofertas de conductores');
+        try { if (navigator.vibrate) navigator.vibrate([200, 80, 200]); } catch (e) {}
+        nuevas.forEach((o) => notificarSistema('💬 Nueva oferta · ' + formatoMoneda(o.precio),
+          'Un conductor te ofrece llevarte por ' + formatoMoneda(o.precio) + '. Toca para verla.',
+          { tag: 'drivxi-oferta-' + o.id, viaje_id: viajeId, tipo: 'oferta' }));
+      }
+      ofertasCargadas = true;
+      const clave = lista.length ? lista.map((o) => o.id + ':' + o.precio).join('|') + '|' + tarifaDelViaje(viajeActual) : 'vacio';
+      if (cont.dataset.k === clave) return;
+      cont.dataset.k = clave;
+      if (!lista.length) {
+        cont.innerHTML = '<div class="ofertas-vacio"><span class="ofertas-radar"></span><span>Esperando ofertas… Los conductores cercanos pueden aceptar tu precio o enviarte una contraoferta. Aparecerán aquí.</span></div>';
+        return;
+      }
+      cont.innerHTML = '';
+      lista.forEach((o) => cont.appendChild(crearTarjetaOferta(o)));
+    }
+
+    function crearTarjetaOferta(o) {
+      const div = document.createElement('div');
+      div.className = 'oferta-item';
+      const dif = Number(o.precio || 0) - tarifaDelViaje(viajeActual);
+      const etiquetaDif = dif > 0 ? '<small class="sube">+' + esc(formatoMoneda(dif)) + ' sobre tu oferta</small>'
+        : (dif < 0 ? '<small class="baja">' + esc(formatoMoneda(-dif)) + ' menos que tu oferta</small>' : '<small>Tu precio</small>');
+      div.innerHTML =
+        '<div class="oferta-conductor">' +
+          '<img class="oferta-foto" alt="Conductor" src="' + avatarDe('D') + '">' +
+          '<div class="oferta-datos"><div class="oferta-nombre">Conductor DRIVXI</div><div class="oferta-sub">Cargando datos del conductor…</div></div>' +
+          '<div class="oferta-precio"><b>' + esc(formatoMoneda(o.precio)) + '</b>' + etiquetaDif + '</div>' +
+        '</div>' +
+        '<div class="oferta-acciones">' +
+          '<button type="button" class="btn-action oferta-aceptar">' + SVG.check + '<span>Aceptar ' + esc(formatoMoneda(o.precio)) + '</span></button>' +
+          '<button type="button" class="btn-action btn-secundario oferta-rechazar"><span>Rechazar</span></button>' +
+        '</div>';
+      div.querySelector('.oferta-aceptar').addEventListener('click', () => aceptarOferta(o, div));
+      div.querySelector('.oferta-rechazar').addEventListener('click', () => rechazarOferta(o, div));
+      const foto = div.querySelector('.oferta-foto');
+      foto.addEventListener('error', function () { this.src = avatarDe('D'); });
+      // Datos del conductor: nombre, foto, calificación y vehículo
+      (async () => {
+        try {
+          const info = await resolverConductor(o.conductor_id);
+          const u = info.usuario || {}, doc = info.doc || {}, veh = info.vehiculo || {};
+          const nombre = [u.nombre || u.nombres, u.apellido || u.apellidos].filter(Boolean).join(' ').trim() || 'Conductor DRIVXI';
+          const st = await estadisticasUsuario(o.conductor_id, 'conductor', info.usuarioId);
+          const vehiculo = [doc.marca, doc.modelo || veh.modelo].filter(Boolean).join(' ');
+          const placa = valorPorPatron(veh, /placa|matricul|patente/i) || valorPorPatron(doc, /placa|matricul|patente/i) || '';
+          div.querySelector('.oferta-nombre').textContent = nombre;
+          div.querySelector('.oferta-sub').textContent = [st.promedio != null ? '★ ' + st.promedio.toFixed(1) : '★ Nuevo', vehiculo, placa ? String(placa).toUpperCase() : ''].filter(Boolean).join(' · ');
+          foto.src = u.foto || u.foto_url || avatarDe(nombre);
+        } catch (e) {
+          div.querySelector('.oferta-sub').textContent = 'Conductor verificado DRIVXI';
+        }
+      })();
+      return div;
+    }
+
+    async function aceptarOferta(o, div) {
+      if (aceptandoOferta || !db) return;
+      aceptandoOferta = true;
+      const botones = div.querySelectorAll('button');
+      botones.forEach((b) => { b.disabled = true; });
+      try {
+        // 1) La oferta queda aceptada (solo si el conductor no la retiró)
+        const r1 = await db.from('ofertas_viaje').update({ estado: 'aceptada', updated_at: new Date().toISOString() })
+          .eq('id', o.id).eq('estado', 'pendiente').select('id');
+        if (r1.error) throw r1.error;
+        if (!r1.data || !r1.data.length) { mostrarToast('El conductor retiró esta oferta'); cargarOfertas(); return; }
+        // 2) El viaje se asigna a ese conductor por el precio acordado (solo si aún nadie lo tomó)
+        propioEstado = 'aceptado';   /* lo hace el propio pasajero: no se anuncia con sonido */
+        const r2 = await db.from('viajes').update({ estado: 'aceptado', conductor_id: o.conductor_id, tarifa: o.precio })
+          .eq('id', viajeId).eq('estado', 'solicitado').select('*');
+        if (r2.error || !r2.data || !r2.data.length) {
+          propioEstado = null;
+          await db.from('ofertas_viaje').update({ estado: 'cancelada', updated_at: new Date().toISOString() }).eq('id', o.id);
+          mostrarToast(r2.error ? 'No se pudo aceptar la oferta' : 'Otro conductor ya tomó tu viaje');
+          obtenerDatosViaje(true);
+          return;
+        }
+        // 3) Las demás ofertas pendientes quedan rechazadas
+        await consultaSegura('ofertas_viaje', (q) => q.update({ estado: 'rechazada', updated_at: new Date().toISOString() }).eq('viaje_id', viajeId).eq('estado', 'pendiente'));
+        mostrarToast('¡Oferta aceptada por ' + formatoMoneda(o.precio) + '! Tu conductor se prepara para recogerte');
+        viajeActual = r2.data[0];
+        renderizarUI();
+      } catch (e) {
+        console.error(e);
+        propioEstado = null;
+        mostrarToast('No se pudo aceptar la oferta');
+      } finally {
+        aceptandoOferta = false;
+        botones.forEach((b) => { b.disabled = false; });
+      }
+    }
+
+    async function rechazarOferta(o, div) {
+      if (!db) return;
+      const botones = div.querySelectorAll('button');
+      botones.forEach((b) => { b.disabled = true; });
+      const { error } = await db.from('ofertas_viaje').update({ estado: 'rechazada', updated_at: new Date().toISOString() })
+        .eq('id', o.id).eq('estado', 'pendiente');
+      if (error) { botones.forEach((b) => { b.disabled = false; }); mostrarToast('No se pudo rechazar la oferta'); return; }
+      div.style.transition = 'opacity .25s, transform .25s';
+      div.style.opacity = '0';
+      div.style.transform = 'translateX(-30px)';
+      setTimeout(cargarOfertas, 260);
+      mostrarToast('Oferta rechazada');
+    }
+
+    async function mejorarOferta(delta) {
+      const v = viajeActual || {};
+      if (!db || String(v.estado || '').toLowerCase() !== 'solicitado') return;
+      const actual = tarifaDelViaje(v);
+      const base = Number(v.tarifa_sugerida || 0) || actual;
+      const maximo = Math.ceil(base * 2.5 / 100) * 100;
+      const nueva = Math.min(maximo, actual + delta);
+      if (nueva <= actual) { mostrarToast('Llegaste a la oferta máxima para este viaje'); return; }
+      const botones = document.querySelectorAll('#card-ofertas .oferta-mas');
+      botones.forEach((b) => { b.disabled = true; });
+      try {
+        const r = await db.from('viajes').update({ tarifa: nueva }).eq('id', viajeId).eq('estado', 'solicitado').select('*');
+        if (r.error || !r.data || !r.data.length) {
+          mostrarToast(r.error ? 'No se pudo mejorar la oferta' : 'Tu viaje ya cambió de estado');
+          obtenerDatosViaje(true);
+          return;
+        }
+        viajeActual = r.data[0];
+        mostrarToast('Mejoraste tu oferta a ' + formatoMoneda(nueva) + ' · los conductores ya la ven');
+        renderizarUI();
+      } catch (e) {
+        mostrarToast('No se pudo mejorar la oferta');
+      } finally {
+        botones.forEach((b) => { b.disabled = false; });
+      }
+    }
+
+    $('card-ofertas').addEventListener('click', (e) => {
+      const b = e.target.closest('.oferta-mas');
+      if (b && !b.disabled) mejorarOferta(Number(b.dataset.delta));
+    });
+    /* Aviso push de una nueva oferta con la página abierta: se recargan las ofertas al instante */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (ev) => {
+        const d = ev && ev.data;
+        if (d && d.tipo === 'push-viaje' && mismoId(d.viaje_id, viajeId)) cargarOfertas();
+      });
+    }
+    window.addEventListener('beforeunload', detenerOfertas);
 
     /* ============================================================
        ACCIONES SEGÚN EL ROL
@@ -1801,6 +2074,8 @@ function obtenerFotoVehiculo(info, v) {
         /* En este dispositivo: deja de aparecerle en sus solicitudes y queda en «Viajes disponibles» para retomarlo */
         agregarAListaConductor(K_RECHAZADOS_COND, viajeId);
         agregarAListaConductor(K_CANCELADOS_COND, viajeId);
+        /* Si el viaje fue por una contraoferta aceptada, esa oferta queda anulada (el viaje vuelve a buscar conductor) */
+        await consultaSegura('ofertas_viaje', (q) => q.update({ estado: 'cancelada', updated_at: new Date().toISOString() }).eq('viaje_id', viajeId).eq('estado', 'aceptada'));
         if (motivo) logDebug('motivo de cancelación del conductor:', motivo);
         viajeLiberadoPorMi = true;
         viajeActual = Object.assign({}, viajeActual, { estado: 'solicitado', conductor_id: null });
